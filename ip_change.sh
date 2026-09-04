@@ -14,7 +14,7 @@ YC="\033[1;33m"
 printf "   ___ ____   ____ _                                         \n  |_ _|  _ \\ / ___| |__   __ _ _ __   __ _  ___ _ __          \n   | || |_) | |   | '_ \\ / _\` | '_ \\ / _\` |/ _ \\ '__|         \n   | ||  __/| |___| | | | (_| | | | | (_| |  __/ |            \n  |___|_|    \\____|_| |_|\\__,_|_| |_|\\__, |\\___|_|            \n                                     |___/                   \n" | while IFS= read -r line; do printf "%s\n" "$line"; sleep 0.1; done
 
 # Script version
-self_current_version="1.2.3"
+self_current_version="1.2.4"
 printf "   ${YC}v${YC}$self_current_version\n\n${NC}"
 
 # Check for root privileges
@@ -221,9 +221,9 @@ proceed_without_isp() {
 		for ip_change_list_item in "${IP_CHANGE_PATH_LIST[@]}"; do
 			echo "Processing ${ip_change_list_item}"
 			{
-			grep --no-messages --devices=skip -rIil --exclude={*.log,*.log.*,*.run,*random*,*.jpg,*.jpeg,*.webp} ${args[0]} ${ip_change_list_item} | xargs sed -i "s@${args[0]}@${args[1]}@gi" 
-			find ${ip_change_list_item} -depth -iname "*${args[0]}*" -exec bash -c 'mv "$0" "${0//'"${args[0]}"'/'"${args[1]}"'}"' {} \;
-			find ${ip_change_list_item} -xtype l -exec bash -c 'target=$(readlink -- "$1"); old=$2; new=$3; new_target=${target//$old/$new}; [[ "$target" != "$new_target" ]] && ln -sfT -- "$new_target" "$1"' _ {} "${args[0]}" "${args[1]}" \;
+			grep --no-messages --devices=skip -rIil --exclude={*.log,*.log.*,*.run,*random*,*.jpg,*.jpeg,*.webp} ${args[0]} "${ip_change_list_item}" | xargs sed -i "s@${args[0]}@${args[1]}@gi" 
+			find "${ip_change_list_item}" -depth -iname "*${args[0]}*" -exec bash -c 'mv "$0" "${0//'"${args[0]}"'/'"${args[1]}"'}"' {} \;
+			find "${ip_change_list_item}" -xtype l -exec bash -c 'target=$(readlink -- "$1"); old=$2; new=$3; new_target=${target//$old/$new}; [[ "$target" != "$new_target" ]] && ln -sfT -- "$new_target" "$1"' _ {} "${args[0]}" "${args[1]}" \;
 			} &>/dev/null
 		done
 
@@ -244,11 +244,9 @@ proceed_without_isp() {
 			for change_list_item in "${CHANGE_PATH_LIST[@]}"; do
 					echo "Processing ${change_list_item}"
 					{
-					grep --no-messages --devices=skip -rIil --exclude={*.log,*.log.*,*.run,*random*,*.jpg,*.jpeg,*.webp} ${args[0]} /home/ | xargs sed -i "s@${args[0]}@${args[1]}@gi"
-					grep --no-messages --devices=skip -rIil --exclude={*.log,*.log.*,*.run,*random*,*.jpg,*.jpeg,*.webp} ${args[0]} /opt/ | xargs sed -i "s@${args[0]}@${args[1]}@gi"
-					grep --no-messages --devices=skip -rIil --exclude={*.log,*.log.*,*.run,*random*,*.jpg,*.jpeg,*.webp} ${args[0]} /usr/local/fastpanel2/ | xargs sed -i "s@${args[0]}@${args[1]}@gi"
-					find ${change_list_item} -depth -iname "*${args[0]}*" -exec bash -c 'mv "$0" "${0//'"${args[0]}"'/'"${args[1]}"'}"' {} \;
-					find ${change_list_item} -xtype l -exec bash -c 'target=$(readlink -- "$1"); old=$2; new=$3; new_target=${target//$old/$new}; [[ "$target" != "$new_target" ]] && ln -sfT -- "$new_target" "$1"' _ {} "${args[0]}" "${args[1]}" \;
+					grep --no-messages --devices=skip -rIil --exclude={*.log,*.log.*,*.run,*random*,*.jpg,*.jpeg,*.webp} ${args[0]} "$change_list_item" | xargs sed -i "s@${args[0]}@${args[1]}@gi"
+					find "$change_list_item" -depth -iname "*${args[0]}*" -exec bash -c 'mv "$0" "${0//'"${args[0]}"'/'"${args[1]}"'}"' {} \;
+					find "$change_list_item" -xtype l -exec bash -c 'target=$(readlink -- "$1"); old=$2; new=$3; new_target=${target//$old/$new}; [[ "$target" != "$new_target" ]] && ln -sfT -- "$new_target" "$1"' _ {} "${args[0]}" "${args[1]}" \;
 					} &>/dev/null
 			done
 		fi
