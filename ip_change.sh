@@ -14,7 +14,7 @@ YC="\033[1;33m"
 printf "   ___ ____   ____ _                                         \n  |_ _|  _ \\ / ___| |__   __ _ _ __   __ _  ___ _ __          \n   | || |_) | |   | '_ \\ / _\` | '_ \\ / _\` |/ _ \\ '__|         \n   | ||  __/| |___| | | | (_| | | | | (_| |  __/ |            \n  |___|_|    \\____|_| |_|\\__,_|_| |_|\\__, |\\___|_|            \n                                     |___/                   \n" | while IFS= read -r line; do printf "%s\n" "$line"; sleep 0.1; done
 
 # Script version
-self_current_version="1.2.4"
+self_current_version="1.2.5"
 printf "   ${YC}v${YC}$self_current_version\n\n${NC}"
 
 # Check for root privileges
@@ -71,7 +71,7 @@ fi
 
 # IP validation
 validate_ip() {
-    valid_ip_regex='^([0-9]{1,3}\.){3}[0-9]{1,3}$'
+    valid_ip_regex='^[1-9][0-9]{0,2}(\.[0-9]{1,3}){3}$'
     IFS='.' read -r i1 i2 i3 i4 <<< "$arg"
 
     if [[ ! $arg =~ $valid_ip_regex ]] || (( i1 > 255 || i2 > 255 || i3 > 255 || i4 > 255 )); then
